@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shayari & Quotes | ManKeKhat</title>
+  <meta name="description" content="Read beautiful Hindi shayari, love quotes, sad poetry and motivational thoughts at ManKeKhat.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fffaf7;
+    }
+    .hindi {
+      font-family: 'Noto Serif Devanagari', serif;
+      line-height: 2;
+    }
+    .quote-card {
+      transition: transform .2s, box-shadow .2s;
+    }
+    .quote-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(90, 45, 35, .10);
+    }
+  </style>
+</head>
+
+<body class="text-stone-800">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-orange-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+      <a href="Homepage.html" class="text-2xl font-bold text-rose-800">
+        ManKeKhat<span class="text-orange-500">.</span>
+      </a>
+
+      <nav class="flex gap-5 text-sm font-medium">
+        <a href="Homepage.html" class="hover:text-rose-700">Home</a>
+        <a href="shayari.html" class="text-rose-700">Shayari & Quotes</a>
+        <a href="Homepage.html#contest" class="hover:text-rose-700">Contest</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-r from-rose-950 to-orange-900 text-white py-20 px-5 text-center">
+    <p class="text-orange-200 tracking-widest uppercase text-sm mb-4">
+      Words That Touch The Heart
+    </p>
+    <h1 class="text-4xl md:text-5xl font-bold hindi mb-5">
+      शायरी और खूबसूरत अल्फ़ाज़
+    </h1>
+    <p class="text-rose-100 max-w-2xl mx-auto">
+      कुछ बातें दिल से निकलती हैं और सीधे दिल तक पहुँचती हैं।
+      पढ़िए, महसूस कीजिए और अपने पसंदीदा अल्फ़ाज़ साझा कीजिए।
+    </p>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="max-w-5xl mx-auto px-5 pt-12">
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="अपनी पसंद की शायरी खोजें..."
+      class="w-full p-4 rounded-xl border border-orange-200 bg-white outline-none focus:ring-2 focus:ring-rose-300"
+      oninput="filterQuotes()"
+    >
+
+    <div class="flex flex-wrap gap-3 mt-6 justify-center">
+      <button onclick="filterCategory('all')" class="category-btn bg-rose-800 text-white px-5 py-2 rounded-full">All</button>
+      <button onclick="filterCategory('love')" class="category-btn bg-white border px-5 py-2 rounded-full">Love</button>
+      <button onclick="filterCategory('sad')" class="category-btn bg-white border px-5 py-2 rounded-full">Sad</button>
+      <button onclick="filterCategory('motivational')" class="category-btn bg-white border px-5 py-2 rounded-full">Motivational</button>
+      <button onclick="filterCategory('life')" class="category-btn bg-white border px-5 py-2 rounded-full">Life</button>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <main class="max-w-7xl mx-auto px-5 py-12">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-2xl font-bold text-rose-950">दिल से निकले अल्फ़ाज़</h2>
+      <span class="text-sm text-stone-500" id="quoteCount"></span>
+    </div>
+
+    <div id="quotesContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="love">
+        <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+        <p class="hindi text-xl text-stone-800 mt-5">
+          भरी भीड़ में उनके चेहरे का नूर छलक रहा था,<br>
+          उनकी हल्की सी हँसी देख मेरा मन बहक रहा था।
+        </p>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="sad">
+        <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+        <p class="hindi text-xl text-stone-800 mt-5">
+          खामोशियों में भी एक कहानी होती है,<br>
+          हर मुस्कान के पीछे कुछ परेशानी होती है।
+        </p>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="motivational">
+        <span class="text-amber-700 text-sm font-semibold">✨ MOTIVATION</span>
+        <p class="hindi text-xl text-stone-800 mt-5">
+          मंज़िल उन्हीं को मिलती है जिनके सपनों में जान होती है,<br>
+          पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।
+        </p>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="life">
+        <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+        <p class="hindi text-xl text-stone-800 mt-5">
+          ज़िंदगी हर रोज़ एक नया सबक सिखाती है,<br>
+          कभी हँसाती है, तो कभी जीना सिखाती है।
+        </p>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="love">
+        <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+        <p class="hindi text-xl text-stone-800 mt-5">
+          तुम्हारा नाम लबों पर आए तो सुकून मिलता है,<br>
+          जैसे तपती धूप में कोई छाँव मिलती है।
+        </p>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="sad">
+        <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+        <p class="hindi text-xl text-stone-800 mt-5">
+          कुछ रिश्ते अधूरे रहकर भी खास होते हैं,<br>
+          दूर रहकर भी दिल के पास होते हैं।
+        </p>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+    </div>
+
+    <p id="noResults" class="hidden text-center py-12 text-stone-500 hindi">
+      आपकी खोज से मिलती-जुलती शायरी नहीं मिली।
+    </p>
+  </main>
+
+  <!-- CALL TO ACTION -->
+  <section class="bg-rose-950 text-white text-center py-16 px-5">
+    <h2 class="hindi text-3xl font-bold mb-4">आपके लफ़्ज़ भी बन सकते हैं किसी की पसंद</h2>
+    <p class="text-rose-100 mb-7">अपनी शायरी साझा करें और ManKeKhat समुदाय का हिस्सा बनें।</p>
+    <a href="Homepage.html#contest" class="inline-block bg-orange-400 text-rose-950 px-7 py-3 rounded-full font-bold hover:bg-orange-300">
+      Join Poetry Contest
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-950 text-stone-300 text-center py-7 px-5">
+    <p>© 2026 ManKeKhat. All Rights Reserved.</p>
+    <a href="Homepage.html" class="text-orange-300 text-sm mt-2 inline-block">Back to Home</a>
+  </footer>
+
+  <script>
+    let selectedCategory = "all";
+
+    function filterQuotes() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const quotes = document.querySelectorAll(".quote");
+      let visible = 0;
+
+      quotes.forEach(quote => {
+        const matchesCategory =
+          selectedCategory === "all" ||
+          quote.dataset.category === selectedCategory;
+
+        const matchesSearch = quote.innerText.toLowerCase().includes(search);
+        const show = matchesCategory && matchesSearch;
+
+        quote.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+
+      document.getElementById("quoteCount").innerText = visible + " quotes";
+      document.getElementById("noResults").classList.toggle("hidden", visible !== 0);
+    }
+
+    function filterCategory(category) {
+      selectedCategory = category;
+
+      document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.className = "category-btn bg-white border px-5 py-2 rounded-full";
+      });
+
+      event.currentTarget.className =
+        "category-btn bg-rose-800 text-white px-5 py-2 rounded-full";
+
+      filterQuotes();
+    }
+
+    function copyQuote(button) {
+      const text = button.closest(".quote").querySelector(".hindi").innerText;
+
+      navigator.clipboard.writeText(text).then(() => {
+        button.innerText = "Copied!";
+        setTimeout(() => button.innerText = "Copy ↗", 1500);
+      }).catch(() => {
+        alert("Please select and copy the shayari manually.");
+      });
+    }
+
+    filterQuotes();
+  </script>
+
+</body>
+</html>
