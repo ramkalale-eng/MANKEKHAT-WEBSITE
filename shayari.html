@@ -1,15 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shayari & Quotes | ManKeKhat</title>
+  <title>Shayari &amp; Quotes | ManKeKhat</title>
   <meta name="description" content="Read beautiful Hindi shayari, love quotes, sad poetry and motivational thoughts at ManKeKhat.">
-
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
     body {
       font-family: 'Poppins', sans-serif;
@@ -28,22 +25,18 @@
     }
   </style>
 </head>
-
 <body class="text-stone-800">
-
   <!-- HEADER -->
   <header class="bg-white border-b border-orange-100 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
       <a href="Homepage.html" class="text-2xl font-bold text-rose-800">
         ManKeKhat<span class="text-orange-500">.</span>
       </a>
-
       <nav class="flex gap-5 text-sm font-medium">
-        <a href="shayari.html" class="text-rose-700">Shayari & Quotes</a>
+        <a href="shayari.html" class="text-rose-700">Shayari &amp; Quotes</a>
       </nav>
     </div>
   </header>
-
   <!-- HERO -->
   <section class="bg-gradient-to-r from-rose-950 to-orange-900 text-white py-20 px-5 text-center">
     <p class="text-orange-200 tracking-widest uppercase text-sm mb-4">
@@ -57,7 +50,6 @@
       पढ़िए, महसूस कीजिए और अपने पसंदीदा अल्फ़ाज़ साझा कीजिए।
     </p>
   </section>
-
   <!-- SEARCH -->
   <section class="max-w-5xl mx-auto px-5 pt-12">
     <input
@@ -67,104 +59,780 @@
       class="w-full p-4 rounded-xl border border-orange-200 bg-white outline-none focus:ring-2 focus:ring-rose-300"
       oninput="filterQuotes()"
     >
-
     <div class="flex flex-wrap gap-3 mt-6 justify-center">
-      <button onclick="filterCategory('all')" class="category-btn bg-rose-800 text-white px-5 py-2 rounded-full">All</button>
-      <button onclick="filterCategory('love')" class="category-btn bg-white border px-5 py-2 rounded-full">Love</button>
-      <button onclick="filterCategory('sad')" class="category-btn bg-white border px-5 py-2 rounded-full">Sad</button>
-      <button onclick="filterCategory('motivational')" class="category-btn bg-white border px-5 py-2 rounded-full">Motivational</button>
-      <button onclick="filterCategory('life')" class="category-btn bg-white border px-5 py-2 rounded-full">Life</button>
+      <button onclick="filterCategory('all', this)" class="category-btn bg-rose-800 text-white px-5 py-2 rounded-full">All</button>
+      <button onclick="filterCategory('love', this)" class="category-btn bg-white border px-5 py-2 rounded-full">Love</button>
+      <button onclick="filterCategory('sad', this)" class="category-btn bg-white border px-5 py-2 rounded-full">Sad</button>
+      <button onclick="filterCategory('motivational', this)" class="category-btn bg-white border px-5 py-2 rounded-full">Motivational</button>
+      <button onclick="filterCategory('life', this)" class="category-btn bg-white border px-5 py-2 rounded-full">Life</button>
     </div>
   </section>
-
   <!-- QUOTES -->
   <main class="max-w-7xl mx-auto px-5 py-12">
     <div class="flex justify-between items-center mb-8">
       <h2 class="text-2xl font-bold text-rose-950">दिल से निकले अल्फ़ाज़</h2>
       <span class="text-sm text-stone-500" id="quoteCount"></span>
     </div>
-
     <div id="quotesContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="love">
-        <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
-        <p class="hindi text-xl text-stone-800 mt-5">
-          भरी भीड़ में उनके चेहरे का नूर छलक रहा था,<br>
-          उनकी हल्की सी हँसी देख मेरा मन बहक रहा था।
-        </p>
+      <!-- EXISTING QUOTES -->
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            भरी भीड़ में उनके चेहरे का नूर छलक रहा था,<br>
+            उनकी हल्की सी हँसी देख मेरा मन बहक रहा था।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            खामोशियों में भी एक कहानी होती है,<br>
+            हर मुस्कान के पीछे कुछ परेशानी होती है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="motivational">
+        <div>
+          <span class="text-amber-700 text-sm font-semibold">✨ MOTIVATION</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            मंज़िल उन्हीं को मिलती है जिनके सपनों में जान होती है,<br>
+            पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            ज़िंदगी हर रोज़ एक नया सबक सिखाती है,<br>
+            कभी हँसाती है, तो कभी जीना सिखाती है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            तुम्हारा नाम लबों पर आए तो सुकून मिलता है,<br>
+            जैसे तपती धूप में कोई छाँव मिलती है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            कुछ रिश्ते अधूरे रहकर भी खास होते हैं,<br>
+            दूर रहकर भी दिल के पास होते हैं।
+          </p>
+        </div>
         <div class="flex justify-between items-center mt-7 pt-5 border-t">
           <span class="text-sm text-stone-500">ManKeKhat</span>
           <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
         </div>
       </article>
 
-      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="sad">
-        <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
-        <p class="hindi text-xl text-stone-800 mt-5">
-          खामोशियों में भी एक कहानी होती है,<br>
-          हर मुस्कान के पीछे कुछ परेशानी होती है।
-        </p>
+      <!-- ATTACHED SHAYARIS FROM MANKEKHAT -->
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            ख्वाबों में हम आपसे गुफ़्तगू किया करते है।<br>
+            साथ पाकर आपका नींद में सुकूँ से जिया करते है।
+          </p>
+        </div>
         <div class="flex justify-between items-center mt-7 pt-5 border-t">
           <span class="text-sm text-stone-500">ManKeKhat</span>
           <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
         </div>
       </article>
 
-      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="motivational">
-        <span class="text-amber-700 text-sm font-semibold">✨ MOTIVATION</span>
-        <p class="hindi text-xl text-stone-800 mt-5">
-          मंज़िल उन्हीं को मिलती है जिनके सपनों में जान होती है,<br>
-          पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है।
-        </p>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            हो खुली या आँखे बंद उसकी मूरत नजर आती है।<br>
+            बैठा रहता वहाँ जहाँ उसे देखा पर वो आसमां से न उतर आती है।
+          </p>
+        </div>
         <div class="flex justify-between items-center mt-7 pt-5 border-t">
           <span class="text-sm text-stone-500">ManKeKhat</span>
           <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
         </div>
       </article>
 
-      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="life">
-        <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
-        <p class="hindi text-xl text-stone-800 mt-5">
-          ज़िंदगी हर रोज़ एक नया सबक सिखाती है,<br>
-          कभी हँसाती है, तो कभी जीना सिखाती है।
-        </p>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            बस हम ही थे उसके प्यार में।<br>
+            उसके लीए चुने गए दिवार में।<br>
+            मौक़ा मिला तो वो चली गई<br>
+            हम सबसे पिट गए बेकार में।
+          </p>
+        </div>
         <div class="flex justify-between items-center mt-7 pt-5 border-t">
           <span class="text-sm text-stone-500">ManKeKhat</span>
           <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
         </div>
       </article>
 
-      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="love">
-        <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
-        <p class="hindi text-xl text-stone-800 mt-5">
-          तुम्हारा नाम लबों पर आए तो सुकून मिलता है,<br>
-          जैसे तपती धूप में कोई छाँव मिलती है।
-        </p>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            जिक्र नहीं किया मैंने निग़ाहों ने किया इकरार।<br>
+            छोड़ उसे बता रही सबको मुझे हुआ है प्यार।
+          </p>
+        </div>
         <div class="flex justify-between items-center mt-7 pt-5 border-t">
           <span class="text-sm text-stone-500">ManKeKhat</span>
           <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
         </div>
       </article>
 
-      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100" data-category="sad">
-        <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
-        <p class="hindi text-xl text-stone-800 mt-5">
-          कुछ रिश्ते अधूरे रहकर भी खास होते हैं,<br>
-          दूर रहकर भी दिल के पास होते हैं।
-        </p>
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            तेरे मेरे दरमियां कि ये खामोशी नई है।<br>
+            चुप चुप है पर कहने के लिए बातें कई है।
+          </p>
+        </div>
         <div class="flex justify-between items-center mt-7 pt-5 border-t">
           <span class="text-sm text-stone-500">ManKeKhat</span>
           <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
         </div>
       </article>
 
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            दिल की ज़िद में हम बहकते रहे।<br>
+            जब भी आए पास वो हम महकते रहे।<br>
+            क्या हुआ मुझे किसीको बताता नही।<br>
+            मंजिल कैसे मिलेगी मुझे पता नही।<br>
+            बस ख्वाबों में देख साथ उनको चहकते रहे।<br>
+            दिल की ज़िद में हम बहकते रहे।<br>
+            जब भी आए पास वो हम महकते रहे।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            जिंदगी की राहों को जो दे रूप।<br>
+            जीवन में गुरु है ईश्वर के अनुरूप।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            धिरे धीरे हम प्रित प्रेम में खोते चले गए।<br>
+            कभी थे हम अपने अब उनके होते चले गए।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            कही मैंने बाते कई वो तुझे समझ न आई।<br>
+            हर इक महफ़िल में करी तूने मेरी रुसवाई।<br>
+            सोचकर मन का तेरी नजरअंदाजगि को मैं भूलता रहा।<br>
+            तू जैसे खेलती रही वैसे जमाना अहसासों से खेलता रहा।<br>
+            तोड़ दी तूने हमने जो थी कसमे खाई।<br>
+            तू अनसुना करती रही मैं बार बार बोलता रहा।<br>
+            अश्कों की बूंदों से दिल तेरे सामने खोलता रहा।<br>
+            जब जब वादों के बारे मैंने पूछा तू आंखे मिला न पाई।<br>
+            अंधेरा कर रही थी जिंदगी फिर भी मैं ग़मों को झेलता रहा।<br>
+            तू तो रही थी खेल शायद मैं भी खुदके मन से खेलता रहा।<br>
+            मन था ख़यालों सवालों में रब ने जिंदगी मेरी आजमाई।<br>
+            शायद रब ने किसी और से मेरी जिंदगी की डोर मिलाई।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            दिल में मेरे फूल तेरे नाम का खिला है।<br>
+            दिल हर पल तेरे ख़यालों में खोया मिला है।<br>
+            तुमनें मुझपर ऐसा है जादू किया।<br>
+            तुम्हारे साथ बिना मुझसे न जाएगा जिया।<br>
+            डराता ये मुझे जो बीच में फासला है।<br>
+            ये मुझपर हुई तेरी कैसी माया।<br>
+            तेरे ख़यालों के बाहर आना मुझे न आया।<br>
+            ये मेरे लिए नया नया नयासा सिलसिला है।<br>
+            दिल में मेरे फूल तेरे नाम का खिला है।<br>
+            दिल हर पल तेरे ख़यालों में खोया मिला है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            देखा पल उसी पल वो दिल को भा गई।<br>
+            एक ही पल में वो मेरे दिल में समा गई।<br>
+            बैचेन मन मेरा उसे ही याद करता है।<br>
+            दिखे मिले फिरसे यही रब से फ़रियाद करता है।<br>
+            चाह मिली दिल को चाह मुझे ही गुमा गई।<br>
+            देखा पल उसी पल वो दिल को भा गई।<br>
+            एक ही पल में वो मेरे दिल में समा गई।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            उन्होंने तो दे दी दिल में हमारे दस्तक़।<br>
+            पर उन्हें देखने का हमे नही है हक।<br>
+            हम तारों में गिने जाते वो चाँदनी आसमान की।<br>
+            जगह नही उनकी दुनिया में हमारे अरमान की।<br>
+            मन ये जाने ना कुछ भी जाता है बहक।<br>
+            उन्होंने तो दे दी दिल में हमारे दस्तक़।<br>
+            पर उन्हें देखने का हमे नही है हक।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            हार गया दिल मेरा दिल की मंज़िल से।<br>
+            खिलता अभी कभी कभी बड़ी मुश्किल से।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            मेरी आँखों में देखलें सपने तुम्हारे।<br>
+            मान लिया है मन ने आप है हमारे।<br>
+            तन्हाई में मन मेरा आपकी यादों में खोता है।<br>
+            तारों भरी रातों को आपके सपने देख सोता है।<br>
+            मन मेरा आपके मन को पुकारे।<br>
+            जाए आप मुझसे दूर तो मन मेरा रोता है।<br>
+            आंखों ही आंखों में जिंदगी के सपने संजोता है।<br>
+            मन ने है जान लिया आप ही है सहारे।<br>
+            मेरी आँखों में देखलें सपने तुम्हारे।<br>
+            मान लिया है मन ने आप है हमारे।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            सोचता हूँ कि मैं तुमसे प्यार न करूं।<br>
+            छुपाकर रख खुदसे इकरार न करूं।<br>
+            पर मन पर अब मेरा काबू नही।<br>
+            न मानता अब मेरी बातें कही।<br>
+            चाहा मैंने चाहत का इजहार न करूं।<br>
+            जब भी देखा आँखे तुमपर टिकी रही।<br>
+            लगे की जिंदगी एक जगह रुकी रही।<br>
+            चाहे मन अब और इंतज़ार न करूं।<br>
+            सोचता हूँ कि मैं तुमसे प्यार न करूं।<br>
+            छुपाकर रख खुदसे इकरार न करूं।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="motivational">
+        <div>
+          <span class="text-amber-700 text-sm font-semibold">✨ MOTIVATION</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            राम जी धरती पर अवतरित हुए दुष्टता पर करने प्रहार।<br>
+            सत्य सिखाते राम जीवन के हिस्से, जीवन ज्ञापन का सार।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            दियों का ये त्यौहार।<br>
+            अंधेरा जाए हार।<br>
+            मन से मन मिले।<br>
+            जगमगाता रहे संसार।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            तेरी आँखों मे छूपा छल नही देख पाया।<br>
+            मेरी जिंदगी से होता खेल नही देख पाया।<br>
+            जिद्दी था दिल तुझपे ऐतबार करता रहा पर<br>
+            जिंदगी का होता दर्द से मेल नही देख पाया।<br>
+            या शायद दिल था इतना तुझमें डूबा हुआ<br>
+            तुझसे मोहब्बत करने से दिल नही रोक पाया।<br>
+            मोहब्बत में था दिल मेरा तेरी ख़ुशिका सोच<br>
+            तू छलती रही पर तुझे छलने से नही टोक पाया।<br>
+            तुझसे मोहब्बत करने से दिल नही रोक पाया।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            खुदगर्जी में सारे रिश्ते नाते तोड़ देते हैं।<br>
+            जिनसे है खुद बने उनसे ही मुँह मोड़ लेते हैं।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            नही था काबू में मन हम प्यार कर बैठे।<br>
+            थे बहोत वो पहुँच से दूर पर खुदसे इक़रार कर बैठे।<br>
+            अब तड़प से भरी हुई है मेरी जिंदगी<br>
+            हम भी दिवाने है तड़प का ज़िंदगी से करार कर बैठे।<br>
+            करके तड़प से करार खामोशी से जिए जा रहें हैं।<br>
+            दूरियों का दर्द किस्मत का लिखा समझ पिए जा रहें हैं।<br>
+            उन्हें तो पता ही नही की हम उनके दीवाने हैं।<br>
+            और हम यहाँ अपनी जिंदगी उनके नाम किए जा रहें हैं।<br>
+            करके जिंदगी नाम उनके हम उनके हो गए।<br>
+            याद कर उन्हें खुद पता नही कहाँ खो गए।<br>
+            इन दर्द भरे सिलसिलों को छुपा न पाएं<br>
+            दूर देखकर उन्हें हम भरी महफ़िल में रो दिए।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            खोकर ख़यालों में उनके हम<br>
+            जमाने से अलग बहने लगे हैं।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="motivational">
+        <div>
+          <span class="text-amber-700 text-sm font-semibold">✨ MOTIVATION</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            सुख समृद्धि से भरे देश में।<br>
+            लुटेरे आए व्यापारी के भेष में।<br>
+            लूटते रहे ना सुनी कोई बात।<br>
+            करते रहे भारत माँ पर आघात।<br>
+            माँ के लालो ने की तीर्व बानी।<br>
+            झोंक दी भारत माँ के लिए जवानी।<br>
+            आग थी उनके स्वराज के उद्देश में।<br>
+            सहे कितने आघात करके आघातों पर मात।<br>
+            करे भारत भविष्य से बात।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            सुखों से भरे नैन उसके चाहे हो जितनी परेशानियां।<br>
+            राह दिखाए दुनिया से बचाएं मेरी मइया।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            भावों का रूप निराला।<br>
+            शिव मेरा है भोला भाला।<br>
+            गणों के संग शिव हर अंग अंग।<br>
+            शिव जीवन का है रंग।<br>
+            शिव की करे सारे पूजा।<br>
+            शिव दरबार में नही कोई दूजा।<br>
+            ।।ओम नमः शिवायः।।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            वक़्त शाम का था। रोज सा खुदके नाम का था।<br>
+            पर आसमाँ से उतरी एक चाँदनी।<br>
+            फूल सी कोमल नजर थी रागिनी।<br>
+            मैंने देखा और देखता रह गया।<br>
+            देख उन्हें कुछ पल में बह गया।<br>
+            नशें में हूँ मैं प्याला नजरों के जाम का था।<br>
+            बैचेनी हैं, मन कहीं लगता नही।<br>
+            मैं अब तो ख़ुदको भी मिलता नही।<br>
+            दीवाना बन घूमता हूँ इधर उधर।<br>
+            पल पल हर पल उन्हें ढूंढें मेरी नजर।<br>
+            दीवाना हो गया मैं कभी बंदा काम का था।<br>
+            नशें में हूँ मैं प्याला नजरों के जाम का था।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            वो मिले कहीं राह में। एक पल में आए निगाह में।<br>
+            तभी से मेरे मन में बसे हैं। मेरे खयाल वहीं पर फसे हैं।<br>
+            पहले कभी ऐसा न हुआ था। किसीने दिल को न छुआ था।<br>
+            जिंदगी उलझ गई मन की चाह में।<br>
+            मन अब सपने बुनने लगा है। राह जिंदगी की बदलने लगा है।<br>
+            चैन नहीं है जबसे वो मिले हैं।<br>
+            हम अब मोहब्बत की राह पर चले हैं।<br>
+            पर हम नहीं है उनकी निगाह में।<br>
+            जिंदगी उलझ गई मन की चाह में।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            हर तरफ हो रंगों की बरखा।<br>
+            अंग के रंग को रंगों ने न परखा।<br>
+            दिन होली के मन से मन मिले।<br>
+            एक ही बाग के फूल हम साथ खिले।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            कली जो खिली है मेरे मन में प्यार की।<br>
+            बहोत दूर वो जिंदगी मेरी इन्तजार की।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            याद में रात भर मैं करवटे बदलता रहा।<br>
+            फिर भी दिन में कहने से संभलता रहा।....
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            अब तारों भरी रातों का ख़्वाब ही है मेरी जिंदगी।<br>
+            वो भी ख़्वाब उगते सूरज के साथ ही टूट गया है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            मेरे हसीं ख़्वाबों की सास हो तुम।<br>
+            निग़ाहों से दूर सपनों में पास हो तुम।<br>
+            जिंदगी में मेरी ख़ालीपन का है बसेरा<br>
+            जीवन में मेरे रोशनी की आस हो तुम।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            दिखा एक पल चाँद और छुप गया कहीं।<br>
+            हम तो चले आए पर मन रह गया वहीं।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            बहका दिल मेरा उन्हें देखकर।<br>
+            खो गया उनमें जिंदगी रोककर।<br>
+            काबू नहीं मनपर ना मन को चैन है।<br>
+            लब तो है चुप पर निगाहें ना मौन है।<br>
+            पूछने लगे हैं सब मुझे वो कौन है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            जो थे मरहम वोही जख्म दे गए।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            देखकर उन्हें फूल प्रीत का मन में खिला है।<br>
+            तन्हा सफ़र अभी अभी जिंदगी से मिला है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="motivational">
+        <div>
+          <span class="text-amber-700 text-sm font-semibold">✨ MOTIVATION</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            जिंदगी इंतजार, मानती नहीं हार।<br>
+            यक़ीन है कोशिश नहीं जाएगी बेकार।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="life">
+        <div>
+          <span class="text-green-700 text-sm font-semibold">🌿 LIFE QUOTES</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            माँ सबके दुःखों को हर लेती हैं।<br>
+            अकेले ही परेशानियों से गुज़र लेती है।<br>
+            परेशानियां कभी महसूस न होने देती।<br>
+            सिर्फ खुशियों के पल निगाहों में भर लेती है।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            देखा राह में एक हँसी चेहरा<br>
+            कहीं प्यार न हो जाए।<br>
+            बहककर मोहब्बत में कहीं<br>
+            जिंदगी इन्तजार न हो जाए।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="sad">
+        <div>
+          <span class="text-blue-700 text-sm font-semibold">🥀 SAD SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            जिंदगी के सफ़र में ख्वाब दिल के नज़र में ही रह गए।<br>
+            ना बढ़ सके ना लड़ सके यादों से हम अधर में ही रह गए।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
+
+      <article class="quote-card quote bg-white rounded-2xl p-7 border border-orange-100 flex flex-col justify-between" data-category="love">
+        <div>
+          <span class="text-rose-700 text-sm font-semibold">❤️ LOVE SHAYARI</span>
+          <p class="hindi text-xl text-stone-800 mt-5">
+            राहों में उनसे जब नैन मिल गए।<br>
+            नए भावों के फूल मन में खिल गए।<br>
+            धिरे धीरे हम प्रित प्रेम में खोते चले गए।<br>
+            कभी थे हम अपने अब उनके होते चले गए।<br>
+            कल थे कुछ आज पूरे बदल गए।<br>
+            राहों में उनसे जब नैन मिल गए।<br>
+            नए भावों के फूल मन में खिल गए।
+          </p>
+        </div>
+        <div class="flex justify-between items-center mt-7 pt-5 border-t">
+          <span class="text-sm text-stone-500">ManKeKhat</span>
+          <button onclick="copyQuote(this)" class="text-rose-700 text-sm font-semibold">Copy ↗</button>
+        </div>
+      </article>
     </div>
-
     <p id="noResults" class="hidden text-center py-12 text-stone-500 hindi">
       आपकी खोज से मिलती-जुलती शायरी नहीं मिली।
     </p>
   </main>
-
   <!-- CALL TO ACTION -->
   <section class="bg-rose-950 text-white text-center py-16 px-5">
     <h2 class="hindi text-3xl font-bold mb-4">आपके लफ़्ज़ भी बन सकते हैं किसी की पसंद</h2>
@@ -173,53 +841,42 @@
       Join Poetry Contest
     </a>
   </section>
-
   <!-- FOOTER -->
   <footer class="bg-stone-950 text-stone-300 text-center py-7 px-5">
     <p>© 2026 ManKeKhat. All Rights Reserved.</p>
     <a href="Homepage.html" class="text-orange-300 text-sm mt-2 inline-block">Back to Home</a>
   </footer>
-
   <script>
     let selectedCategory = "all";
-
     function filterQuotes() {
       const search = document.getElementById("searchInput").value.toLowerCase();
       const quotes = document.querySelectorAll(".quote");
       let visible = 0;
-
       quotes.forEach(quote => {
         const matchesCategory =
           selectedCategory === "all" ||
           quote.dataset.category === selectedCategory;
-
         const matchesSearch = quote.innerText.toLowerCase().includes(search);
         const show = matchesCategory && matchesSearch;
-
         quote.style.display = show ? "" : "none";
         if (show) visible++;
       });
-
       document.getElementById("quoteCount").innerText = visible + " quotes";
       document.getElementById("noResults").classList.toggle("hidden", visible !== 0);
     }
-
-    function filterCategory(category) {
+    function filterCategory(category, activeBtn) {
       selectedCategory = category;
-
       document.querySelectorAll(".category-btn").forEach(btn => {
         btn.className = "category-btn bg-white border px-5 py-2 rounded-full";
       });
-
-      event.currentTarget.className =
-        "category-btn bg-rose-800 text-white px-5 py-2 rounded-full";
-
+      if (activeBtn) {
+        activeBtn.className =
+          "category-btn bg-rose-800 text-white px-5 py-2 rounded-full";
+      }
       filterQuotes();
     }
-
     function copyQuote(button) {
       const text = button.closest(".quote").querySelector(".hindi").innerText;
-
       navigator.clipboard.writeText(text).then(() => {
         button.innerText = "Copied!";
         setTimeout(() => button.innerText = "Copy ↗", 1500);
@@ -227,9 +884,15 @@
         alert("Please select and copy the shayari manually.");
       });
     }
-
+    document.querySelectorAll(".quote").forEach((card, index) => {
+      card.classList.add("cursor-pointer");
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        localStorage.setItem("mankekhat_selected_quote", String(index));
+        window.location.href = "../single-quote-view/SingleQuoteView.html?q=" + index;
+      });
+    });
     filterQuotes();
   </script>
-
 </body>
 </html>
