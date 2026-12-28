@@ -1,73 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poetry Contest Winners</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Noto+Serif+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serifDisplay: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hindi: ['"Noto Serif Devanagari"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#FBF8F3',
+            parchmentDeep: '#F4EDE2',
+            ink: '#241816',
+            inkMuted: '#6A5853',
+            crimson: '#8C2D2D',
+            gold: '#B8893A',
+            goldLight: '#E8D5B0',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FBF8F3;
+      color: #241816;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
 
-<div id="winnerList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+    /* Subtle handmade paper texture */
+    .paper-surface {
+      background-color: #FBF8F3;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(212, 175, 55, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 90%, rgba(140, 45, 45, 0.06) 0px, transparent 50%);
+    }
 
-  <!-- MEERA JOSHI -->
-  <article class="winner-card winner bg-white rounded-2xl overflow-hidden border border-orange-100"
-    data-contest="contest1">
-    <div class="bg-gradient-to-r from-yellow-100 to-orange-100 p-8 text-center">
-      <div class="text-5xl mb-3">🥇</div>
-      <p class="font-bold text-yellow-800">FIRST PRIZE</p>
-    </div>
-    <div class="p-7 text-center">
-      <img src="images/image_2.png" alt="Portrait of Meera Joshi"
-        class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-orange-100 mb-4">
-      <h3 class="text-xl font-bold">Meera Joshi "सहर"</h3>
-      <p class="text-sm text-stone-500 mt-1">₹10,000 • Gazal</p>
-      <div class="bg-orange-50 rounded-xl p-4 mt-5">
-        <p class="text-xs font-bold text-rose-800 mb-2">WINNING GAZAL</p>
-        <p class="hindi">
-          "ख़ामोशियों में भी एक सदा होती है,<br>
-          हर लफ़्ज़ में मोहब्बत की दुआ होती है।"
+    .winner-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid rgba(184, 137, 58, 0.25);
+      box-shadow:
+        0 10px 30px -12px rgba(36, 24, 22, 0.08),
+        0 1px 3px rgba(36, 24, 22, 0.04);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .winner-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(184, 137, 58, 0.55);
+      box-shadow:
+        0 20px 40px -15px rgba(36, 24, 22, 0.14),
+        0 4px 12px rgba(184, 137, 58, 0.1);
+    }
+
+    /* Delicate inner frame */
+    .winner-card::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(184, 137, 58, 0.14);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .hindi {
+      font-family: 'Noto Serif Devanagari', serif;
+      line-height: 1.95;
+      color: #2D1E1B;
+    }
+
+    .couplet-folio {
+      background: linear-gradient(180deg, #FBF6EE 0%, #F5EDE0 100%);
+      border: 1px solid rgba(184, 137, 58, 0.22);
+      position: relative;
+    }
+
+    .portrait-ring-gold {
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #C89B4B, 0 10px 20px -6px rgba(36, 24, 22, 0.22);
+    }
+
+    .portrait-ring-silver {
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #94A3B8, 0 10px 20px -6px rgba(36, 24, 22, 0.22);
+    }
+
+    .portrait-ring-rose {
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px #B5655D, 0 10px 20px -6px rgba(36, 24, 22, 0.22);
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-reveal {
+      animation: cardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="paper-surface p-6 sm:p-10">
+
+  <section class="max-w-6xl mx-auto">
+    <!-- Artistic Editorial Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-9 border-b border-gold/25">
+      <div>
+        <div class="flex items-center gap-2.5 text-crimson text-xs font-semibold tracking-[0.2em] uppercase mb-2">
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3l2.2 4.8L19 9l-3.6 3.5.9 5.2L12 15.2 7.7 17.7l.9-5.2L5 9l4.8-1.2L12 3z"></path>
+          </svg>
+          <span>काव्य-मंच • Literary Honors</span>
+        </div>
+        <h2 class="font-serifDisplay text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+          Poetry Contest <span class="italic font-semibold text-crimson">Winners</span>
+        </h2>
+        <p class="text-sm text-inkMuted mt-1.5 max-w-xl">
+          Celebrating original voices in Gazal, Shayari, and Motivational verse.
         </p>
       </div>
-      <p class="mt-5 font-bold text-rose-800">Prize: ₹10,000</p>
-    </div>
-  </article>
 
-  <!-- RAGHAV TIWARI -->
-  <article class="winner-card winner bg-white rounded-2xl overflow-hidden border border-orange-100"
-    data-contest="contest1">
-    <div class="bg-gradient-to-r from-yellow-100 to-orange-100 p-8 text-center">
-      <div class="text-5xl mb-3">🥇</div>
-      <p class="font-bold text-yellow-800">FIRST PRIZE</p>
-    </div>
-    <div class="p-7 text-center">
-      <img src="images/image_3.png" alt="Portrait of Raghav Tiwari"
-        class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-orange-100 mb-4">
-      <h3 class="text-xl font-bold">Raghav Tiwari</h3>
-      <p class="text-sm text-stone-500 mt-1">₹5,000 • Motivational</p>
-      <div class="bg-orange-50 rounded-xl p-4 mt-5">
-        <p class="text-xs font-bold text-rose-800 mb-2">WINNING POETRY</p>
-        <p class="hindi">
-          "गिरकर संभलना ही सफ़र का उसूल है,<br>
-          काँटों के बीच ही खिलता हर फूल है।"
-        </p>
+      <!-- Featured Count Badge -->
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-parchmentDeep border border-gold/25 text-xs font-medium text-inkMuted">
+          <span class="w-2 h-2 rounded-full bg-crimson"></span>
+          <span>6 Featured Winners</span>
+        </div>
       </div>
-      <p class="mt-5 font-bold text-rose-800">Prize: ₹5,000</p>
-    </div>
-  </article>
+    </header>
 
-  <!-- KABIR MALHOTRA -->
-  <article class="winner-card winner bg-white rounded-2xl overflow-hidden border border-orange-100"
-    data-contest="contest1">
-    <div class="bg-gradient-to-r from-slate-100 to-slate-200 p-8 text-center">
-      <div class="text-5xl mb-3">🥈</div>
-      <p class="font-bold text-slate-700">SECOND PRIZE</p>
-    </div>
-    <div class="p-7 text-center">
-      <img src="images/image_4.png" alt="Portrait of Kabir Malhotra"
-        class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-orange-100 mb-4">
-      <h3 class="text-xl font-bold">Kabir Malhotra</h3>
-      <p class="text-sm text-stone-500 mt-1">₹3,000 • Sad Shayari</p>
-      <div class="bg-orange-50 rounded-xl p-4 mt-5">
-        <p class="text-xs font-bold text-rose-800 mb-2">WINNING SHAYARI</p>
-        <p class="hindi">
-          "काग़ज़ पे लिखकर रख दिए सारे ग़म अपने,<br>
-          स्याही भी रो पड़ी पढ़कर अधूरे सपने।"
-        </p>
-      </div>
-      <p class="mt-5 font-bold text-rose-800">Prize: ₹3,000</p>
-    </div>
-  </article>
+    <!-- Winner Cards Grid -->
+    <div id="winnerList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
 
-</div>
+      <!-- MEERA JOSHI -->
+      <article class="winner-card winner rounded-2xl overflow-hidden flex flex-col" data-contest="contest1">
+        <!-- Illuminated Header Band -->
+        <div class="relative bg-gradient-to-br from-[#FBF1DA] via-[#F6E4BE] to-[#EED5A5] px-7 pt-7 pb-12 text-center border-b border-gold/25">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/80 border border-gold/40 shadow-sm mb-2.5">
+            <svg class="w-6 h-6 text-[#A3701E]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.39 4.84 5.34.78-3.86 3.76.91 5.32L12 14.19l-4.78 2.51.91-5.32L4.27 7.62l5.34-.78L12 2z"></path>
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.22em] text-[#7A5314] uppercase">First Prize · प्रथम पुरस्कार</p>
+        </div>
+
+        <div class="px-7 pb-7 text-center flex-1 flex flex-col -mt-10 relative z-10">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdiGCd0qSfDlQGAt6Lc0g23ejn-MnKHX8niqS-N4rlAKEbvUnGubpeJF3Dkh-0PBs5jnZSQt2zFExUUY_PZL96FsZYPgIXBNGDrIirbkuh42lDp63M9xMvtApH9j2nRUenntuirKTq_5E8jkEByIgmZY2R_1fDAxMGZqlyXMLBoZA7tnUzeMVbU6AW_GKTYa0_Q5UN0X41HpLCpMaoDNyBInlROfK94tu5rABbRRw" alt="Portrait of Meera Joshi" class="w-24 h-24 rounded-full mx-auto object-cover portrait-ring-gold mb-4 bg-parchmentDeep">
+          <h3 class="font-serifDisplay text-2xl font-bold text-ink leading-snug">
+            Meera Joshi <span class="font-hindi text-lg font-semibold text-crimson">&#34;सहर&#34;</span>
+          </h3>
+          <p class="text-xs font-medium text-inkMuted tracking-wide uppercase mt-1">
+            ₹10,000 • Gazal
+          </p>
+
+          <div class="couplet-folio rounded-xl p-5 mt-5 flex-1 flex flex-col justify-center">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-crimson uppercase mb-2.5">Winning Gazal</p>
+            <p class="hindi text-[15px]">
+              &#34;ख़ामोशियों में भी एक सदा होती है,<br>
+              हर लफ़्ज़ में मोहब्बत की दुआ होती है।&#34;
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs">
+            <span class="text-inkMuted font-medium">Honorarium</span>
+            <span class="font-bold text-crimson text-sm">Prize: ₹10,000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- RAGHAV TIWARI -->
+      <article class="winner-card winner rounded-2xl overflow-hidden flex flex-col" data-contest="contest1">
+        <div class="relative bg-gradient-to-br from-[#FBF1DA] via-[#F6E4BE] to-[#EED5A5] px-7 pt-7 pb-12 text-center border-b border-gold/25">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/80 border border-gold/40 shadow-sm mb-2.5">
+            <svg class="w-6 h-6 text-[#A3701E]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.39 4.84 5.34.78-3.86 3.76.91 5.32L12 14.19l-4.78 2.51.91-5.32L4.27 7.62l5.34-.78L12 2z"></path>
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.22em] text-[#7A5314] uppercase">First Prize · प्रथम पुरस्कार</p>
+        </div>
+
+        <div class="px-7 pb-7 text-center flex-1 flex flex-col -mt-10 relative z-10">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLAcX3tMP3z-RH2McXcwAvF312YNnpnM5PuvFUChJPU57x50xge5hStUCVrDH7mRkD_hdthSNPf7Wf-Re-0RdikbRoDSv9wj2BtcxqpIpQl7tS9aPB0bi0nDuHYeTIF4Nuwu8q0vD5yx3C63tBeYLMWlkVJr9L6yOLZlkXrgdsBMbi8P1Kq2Hy6xlWgHclPuB-C1GySvRQYZna3IqwsdhZgj4eWCSphAahfkkF0AinVZDncfs8CA" alt="Portrait of Raghav Tiwari" class="w-24 h-24 rounded-full mx-auto object-cover portrait-ring-gold mb-4 bg-parchmentDeep">
+          <h3 class="font-serifDisplay text-2xl font-bold text-ink leading-snug">
+            Raghav Tiwari
+          </h3>
+          <p class="text-xs font-medium text-inkMuted tracking-wide uppercase mt-1">
+            ₹5,000 • Motivational
+          </p>
+
+          <div class="couplet-folio rounded-xl p-5 mt-5 flex-1 flex flex-col justify-center">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-crimson uppercase mb-2.5">Winning Poetry</p>
+            <p class="hindi text-[15px]">
+              &#34;गिरकर संभलना ही सफ़र का उसूल है,<br>
+              काँटों के बीच ही खिलता हर फूल है।&#34;
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs">
+            <span class="text-inkMuted font-medium">Honorarium</span>
+            <span class="font-bold text-crimson text-sm">Prize: ₹5,000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- KABIR MALHOTRA -->
+      <article class="winner-card winner rounded-2xl overflow-hidden flex flex-col" data-contest="contest1">
+        <div class="relative bg-gradient-to-br from-[#F1F3F5] via-[#E5E9EE] to-[#D8DEE6] px-7 pt-7 pb-12 text-center border-b border-slate-300/70">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/85 border border-slate-300 shadow-sm mb-2.5">
+            <svg class="w-6 h-6 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="9" r="5"></circle>
+              <path d="M9.5 13.5L8 21l4-2 4 2-1.5-7.5"></path>
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.22em] text-slate-700 uppercase">Second Prize · द्वितीय पुरस्कार</p>
+        </div>
+
+        <div class="px-7 pb-7 text-center flex-1 flex flex-col -mt-10 relative z-10">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCswfxCgC_3AjCYemWyvznTj86Jk9wVogkOr5SMbNGELQ_tHJtTr6lZab8YrpbIZhygVIWhP1flRYjeOnOmVc71RUKscrTTA4_-H1_oy-VTvuRabTJC1UXHmkeFoUrFpDwXUqz53DVjLVI-W9rnIjegN3GHQ2Sd6opd0So2XaPT8y1XjbDr1-HAEtZbm3bPDgQB4yMvzfuHFhS2UiQx42ubjc-B1bBIp4nhUFVhKULHc_OeeBCSUYS3" alt="Portrait of Kabir Malhotra" class="w-24 h-24 rounded-full mx-auto object-cover portrait-ring-silver mb-4 bg-slate-100">
+          <h3 class="font-serifDisplay text-2xl font-bold text-ink leading-snug">
+            Kabir Malhotra
+          </h3>
+          <p class="text-xs font-medium text-inkMuted tracking-wide uppercase mt-1">
+            ₹3,000 • Sad Shayari
+          </p>
+
+          <div class="couplet-folio rounded-xl p-5 mt-5 flex-1 flex flex-col justify-center">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-crimson uppercase mb-2.5">Winning Shayari</p>
+            <p class="hindi text-[15px]">
+              &#34;काग़ज़ पे लिखकर रख दिए सारे ग़म अपने,<br>
+              स्याही भी रो पड़ी पढ़कर अधूरे सपने।&#34;
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs">
+            <span class="text-inkMuted font-medium">Honorarium</span>
+            <span class="font-bold text-crimson text-sm">Prize: ₹3,000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ANANYA VERMA -->
+      <article class="winner-card winner rounded-2xl overflow-hidden flex flex-col" data-contest="contest1">
+        <div class="relative bg-gradient-to-br from-[#FAF0EE] via-[#F4DFDC] to-[#ECCBC6] px-7 pt-7 pb-12 text-center border-b border-[#B5655D]/25">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/85 border border-[#B5655D]/35 shadow-sm mb-2.5">
+            <svg class="w-5 h-5 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="9" r="5"></circle>
+              <path d="M9.5 13.5L8 21l4-2 4 2-1.5-7.5"></path>
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.22em] text-crimson uppercase">Third Prize · तृतीय पुरस्कार</p>
+        </div>
+
+        <div class="px-7 pb-7 text-center flex-1 flex flex-col -mt-10 relative z-10">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnI27VjH_ibEoAQFPRfyqtPDVaNM0L9V2wmEiAXHrNEgRCLnu0de3ZALvMGenjLXjLavAZ8CZDZGwOms4hP5-TMt1OjueyQhF6aqBSVo3wb9hO5URQDyckSaOQMaZDWkZTt1yQnauWiF4WqcuR5Ak_G-JJqgb49tVnd1qBikDNb3fbHaNYvjQ2rSp5IbanK3n0TovlzXvf4VrfEiCBtJNj2dj4WKSr11MkJuTf5UY0LYxtQ4E" alt="Portrait of Ananya Verma" class="w-24 h-24 rounded-full mx-auto object-cover portrait-ring-rose mb-4 bg-parchmentDeep">
+          <h3 class="font-serifDisplay text-2xl font-bold text-ink leading-snug">
+            Ananya Verma <span class="font-hindi text-lg font-semibold text-crimson">&#34;चाँदनी&#34;</span>
+          </h3>
+          <p class="text-xs font-medium text-inkMuted tracking-wide uppercase mt-1">
+            ₹2,000 • Romantic Shayari
+          </p>
+
+          <div class="couplet-folio rounded-xl p-5 mt-5 flex-1 flex flex-col justify-center">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-crimson uppercase mb-2.5">Winning Shayari</p>
+            <p class="hindi text-[15px]">
+              &#34;चाँद भी ठहर जाता है सुनकर ये तराना,<br>
+              लफ़्ज़ों में बसता है जब ख़्वाबों का ज़माना।&#34;
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs">
+            <span class="text-inkMuted font-medium">Honorarium</span>
+            <span class="font-bold text-crimson text-sm">Prize: ₹2,000</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ZOYA KHAN -->
+      <article class="winner-card winner rounded-2xl overflow-hidden flex flex-col" data-contest="contest1">
+        <div class="relative bg-gradient-to-br from-[#FAF0EE] via-[#F4DFDC] to-[#ECCBC6] px-7 pt-7 pb-12 text-center border-b border-[#B5655D]/25">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/85 border border-[#B5655D]/35 shadow-sm mb-2.5">
+            <svg class="w-5 h-5 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.22em] text-crimson uppercase">Jury&#39;s Choice · निर्णायक पसंद</p>
+        </div>
+
+        <div class="px-7 pb-7 text-center flex-1 flex flex-col -mt-10 relative z-10">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaGts0HzE-B7dP3Tc6mMsH4n_uZI9eksMjt8Bz6crCY3p08h7ZklfGSPnemrlrM7uL5fXYH-5NyOLKkTX3pwopiyIEm0zJp5m-UpY-xTu5K-R3XjaKPnBoxCiu4GCbzCbfgevZVwmkQ-042c36zIZ9BhvE8X6tj5oBypdQWMOh-yggajOFnc_gAjmFcEj_c5_k4n5C54juA1Hl-YwM6J-D64_Csex2FJzkUEgnDO7pmNj3" alt="Portrait of Zoya Khan" class="w-24 h-24 rounded-full mx-auto object-cover portrait-ring-rose mb-4 bg-parchmentDeep">
+          <h3 class="font-serifDisplay text-2xl font-bold text-ink leading-snug">
+            Zoya Khan <span class="font-hindi text-lg font-semibold text-crimson">&#34;अफ़साना&#34;</span>
+          </h3>
+          <p class="text-xs font-medium text-inkMuted tracking-wide uppercase mt-1">
+            ₹1,500 • Classic Shayari
+          </p>
+
+          <div class="couplet-folio rounded-xl p-5 mt-5 flex-1 flex flex-col justify-center">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-crimson uppercase mb-2.5">Winning Shayari</p>
+            <p class="hindi text-[15px]">
+              &#34;रात की तन्हाई में जब भी याद आती है,<br>
+              एक अधूरी शायरी फिर से मुकम्मल हो जाती है।&#34;
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs">
+            <span class="text-inkMuted font-medium">Honorarium</span>
+            <span class="font-bold text-crimson text-sm">Prize: ₹1,500</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- DEVANSH SHARMA -->
+      <article class="winner-card winner rounded-2xl overflow-hidden flex flex-col" data-contest="contest1">
+        <div class="relative bg-gradient-to-br from-[#FAF0EE] via-[#F4DFDC] to-[#ECCBC6] px-7 pt-7 pb-12 text-center border-b border-[#B5655D]/25">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/85 border border-[#B5655D]/35 shadow-sm mb-2.5">
+            <svg class="w-5 h-5 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            </svg>
+          </div>
+          <p class="text-[11px] font-bold tracking-[0.22em] text-crimson uppercase">Readers&#39; Choice · पाठक पसंद</p>
+        </div>
+
+        <div class="px-7 pb-7 text-center flex-1 flex flex-col -mt-10 relative z-10">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJ1yMElOUFxfWC4qhkuaQRcSzZrqgvSTNDyFUnEqIU2foY_vXZhjPaO7fKcHpqYRZAsJ8Btv6uARtQHDaLKoT2FIvNvnIi0fxm7368zJe2HCf3hU7A3E4W3VWisGlRjHT6TLhVmCkXOpkD1Nflt5JbQXsXZBTURHkfcvudpWdV4KaLeA-gseG9IcSXiHUeeeb5cWw6J2rR1-MbHoHtYuVZAkB4x96ybtBcE_fEdVWKKtkuZ6xkEyQ" alt="Portrait of Devansh Sharma" class="w-24 h-24 rounded-full mx-auto object-cover portrait-ring-rose mb-4 bg-parchmentDeep">
+          <h3 class="font-serifDisplay text-2xl font-bold text-ink leading-snug">
+            Devansh Sharma <span class="font-hindi text-lg font-semibold text-crimson">&#34;आलोक&#34;</span>
+          </h3>
+          <p class="text-xs font-medium text-inkMuted tracking-wide uppercase mt-1">
+            ₹1,500 • Sufi Shayari
+          </p>
+
+          <div class="couplet-folio rounded-xl p-5 mt-5 flex-1 flex flex-col justify-center">
+            <p class="text-[10px] font-bold tracking-[0.18em] text-crimson uppercase mb-2.5">Winning Shayari</p>
+            <p class="hindi text-[15px]">
+              &#34;उम्मीद के चिराग़ों को आँधियों से क्या डर,<br>
+              रोशनी ख़ुद रास्ता बना लेती है हर डगर।&#34;
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between text-xs">
+            <span class="text-inkMuted font-medium">Honorarium</span>
+            <span class="font-bold text-crimson text-sm">Prize: ₹1,500</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+</body></html>
