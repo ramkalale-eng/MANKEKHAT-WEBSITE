@@ -280,7 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <footer class="flex items-center justify-between gap-gutter-sm">
                 <a href="/competition-details/CompetitionDetails.html" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">View Details</a>
-                <a href="/poetry-submission/PoetrySubmission.html" class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-primary-container" data-design-text-token="label-lg">Join Now</a>
+                <a href="/api/create-link" data-paid-contest-join class="inline-flex items-center justify-center rounded-full bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-primary-container" data-design-text-token="label-lg">Join Now</a>
               </footer>
             </article>
 
@@ -692,6 +692,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             card.setAttribute('hidden', '');
           }
         });
+      });
+    });
+
+    // Paid ManKeKhat contest: create a fresh Razorpay Payment Link before redirecting.
+    document.querySelectorAll('[data-paid-contest-join]').forEach(link => {
+      link.addEventListener('click', async event => {
+        event.preventDefault();
+        if (link.dataset.loading === 'true') return;
+        link.dataset.loading = 'true';
+        const originalText = link.textContent;
+        link.textContent = 'Opening secure payment…';
+        try {
+          const response = await fetch('/api/create-link', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+          const result = await response.json();
+          if (!response.ok || !result.paymentUrl) throw new Error(result.error || 'Unable to start payment.');
+          window.location.href = result.paymentUrl;
+        } catch (error) {
+          alert(error.message || 'Payment service is temporarily unavailable. Please try again.');
+          link.textContent = originalText;
+          link.dataset.loading = 'false';
+        }
       });
     });
   </script>
