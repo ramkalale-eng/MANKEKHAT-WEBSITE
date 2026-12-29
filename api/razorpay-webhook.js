@@ -1,12 +1,11 @@
 const { env, load, save, hmac, safeEqualHex } = require("./_lib");
 
-module.exports.config = { api: { bodyParser: false } };
 async function rawBody(req) {
   const chunks = [];
   for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   return Buffer.concat(chunks);
 }
-module.exports = async (req, res) => {
+const handler = async (req, res) => {
   if (req.method !== "POST") return res.status(405).send("Method not allowed");
   try {
     const raw = await rawBody(req);
@@ -30,3 +29,5 @@ module.exports = async (req, res) => {
     return res.status(500).send("Webhook processing failed");
   }
 };
+module.exports = handler;
+module.exports.config = { api: { bodyParser: false } };
