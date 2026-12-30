@@ -21,7 +21,16 @@ module.exports = async (req, res) => {
     });
     const link = await response.json();
     if (!response.ok || !link.id || !link.short_url) {
-      console.error("Razorpay create payment link failed", link.error?.code || response.status);
+      const detail = link.error || {};
+      console.error("Razorpay create payment link failed", {
+        httpStatus: response.status,
+        code: detail.code || null,
+        description: detail.description || null,
+        field: detail.field || null,
+        source: detail.source || null,
+        step: detail.step || null,
+        reason: detail.reason || null
+      });
       return res.status(502).json({ error: "Unable to create payment link. Please try again." });
     }
     await save("mankekhat:plink:" + link.id, {
