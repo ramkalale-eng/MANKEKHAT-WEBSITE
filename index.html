@@ -270,9 +270,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
               <footer class="flex items-center justify-between gap-gutter-sm">            
- <button
+
+<div style="text-align: center;">
+
+  <a
     id="paid-contest-pay-button"
-    type="button"
+    href="https://rzp.io/rzp/Uo9KHGew"
+    target="_blank"
+    rel="noopener noreferrer"
     style="
       display: inline-flex;
       align-items: center;
@@ -284,16 +289,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
       transition: background-color 0.3s ease;
     "
-    onmouseover="if (!this.disabled) this.style.backgroundColor='#6B1D2F'"
+    onmouseover="this.style.backgroundColor='#6B1D2F'"
     onmouseout="this.style.backgroundColor='#4E051A'">
-    Pay ₹99 – Join Now
-  </button>
 
-  <p id="paid-contest-payment-status" role="status" aria-live="polite">After successful verified payment, you will be redirected to the poetry submission form.</p>
-</div>        </footer>
+    Pay ₹99 – Join Now
+
+  </a>
+
+  <p style="font-size: 14px; color: #555; margin-top: 12px;">
+    After successful payment, complete your entry through the poetry submission form.
+  </p>
+
+</div>
+        </footer>
             </article>
 
             <!-- Card 3: Free -->
