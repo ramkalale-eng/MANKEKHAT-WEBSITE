@@ -687,39 +687,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     const payButton = document.getElementById('paid-contest-pay-button');
-    const paymentStatus = document.getElementById('paid-contest-payment-status');
+   
+const payButton = document.getElementById('paid-contest-pay-button');
 
-    if (payButton && paymentStatus) {
-      payButton.addEventListener('click', async () => {
-        const originalText = payButton.textContent.trim();
-        payButton.disabled = true;
-        payButton.textContent = 'Creating secure payment link...';
-        paymentStatus.textContent = 'Please wait. Do not refresh this page.';
-
-        try {
-          const response = await fetch('/api/create-link', {
-            method: 'POST',
-            headers: { 'Accept': 'application/json' }
-          });
-          const data = await response.json().catch(() => ({}));
-          if (!response.ok || !data.paymentUrl) {
-            throw new Error(data.error || 'Unable to start payment. Please try again.');
-          }
-
-          const paymentUrl = new URL(data.paymentUrl);
-          if (paymentUrl.protocol !== 'https:' || paymentUrl.hostname !== 'rzp.io') {
-            throw new Error('The payment provider returned an unexpected link. Please contact ManKeKhat.');
-          }
-
-          paymentStatus.textContent = 'Secure payment link created. Redirecting to Razorpay...';
-          window.location.assign(paymentUrl.href);
-        } catch (error) {
-          paymentStatus.textContent = error.message || 'Payment could not be started. Please try again.';
-          payButton.disabled = false;
-          payButton.textContent = originalText;
-        }
-      });
-    }
+if (payButton) {
+  payButton.addEventListener('click', () => {
+    window.location.href = 'https://rzp.io/rzp/Uo9KHGew';
+  });
+}
 
     const tabs = document.querySelectorAll('.comp-tab');
     const cards = document.querySelectorAll('.comp-card');
