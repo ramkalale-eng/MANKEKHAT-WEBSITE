@@ -1,37 +1,67 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us | ManKeKhat</title>
+  <meta name="description" content="Learn about ManKeKhat – a platform for Shayari, Ghazal and Poetry lovers, creative writing competitions and celebrating poets.">
+  <title>About Us & Contact | ManKeKhat</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #faf7f2;
+      background: linear-gradient(135deg, #fff8f3, #f8edf0);
       color: #402020;
+      line-height: 1.7;
     }
     header {
-      background: #5b2028;
+      background: linear-gradient(120deg, #5b2028, #873d4b);
       color: white;
-      padding: 25px;
+      padding: 38px 20px;
       text-align: center;
     }
+    header h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 40px); }
+    header p { margin: 0; font-size: 17px; }
     main {
-      max-width: 700px;
-      margin: 70px auto;
-      padding: 35px 20px;
-      text-align: center;
-      background: white;
-      border-radius: 12px;
+      width: min(900px, calc(100% - 32px));
+      margin: 38px auto 48px;
     }
-    h1 { color: #5b2028; }
-    a {
-      color: #8b4b28;
+    section {
+      background: #fff;
+      border: 1px solid #ead3d6;
+      border-radius: 18px;
+      padding: clamp(22px, 5vw, 38px);
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(91, 32, 40, .08);
+    }
+    h2 { color: #742d3a; margin: 0 0 16px; font-size: 27px; }
+    h3 { color: #742d3a; margin: 0 0 7px; font-size: 18px; }
+    .intro { font-size: 18px; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .feature {
+      background: #fff7f5;
+      border: 1px solid #efd8d9;
+      border-radius: 13px;
+      padding: 18px;
+    }
+    .feature p { margin: 0; color: #62464a; }
+    .contact { text-align: center; }
+    .contact a {
+      display: inline-block;
+      color: #fff;
+      background: #742d3a;
+      padding: 12px 22px;
+      border-radius: 30px;
+      text-decoration: none;
       font-weight: bold;
-      font-size: 19px;
+      overflow-wrap: anywhere;
     }
+    .contact a:hover { background: #5b2028; }
     footer {
       background: #5b2028;
       color: white;
@@ -41,30 +71,65 @@
   </style>
 </head>
 <body>
-
 <header>
   <h1>ManKeKhat – मन के ख़त</h1>
   <p>अपने शब्दों को दीजिए एक नई पहचान</p>
 </header>
 
 <main>
-  <h1>Contact Us</h1>
-  <p>
-    For poetry submissions, competitions,
-    participation and general enquiries,
-    please contact us by email.
-  </p>
+  <section>
+    <h2>About Us – हमारे बारे में</h2>
+    <p class="intro">
+      <strong>ManKeKhat (मन के ख़त)</strong> साहित्य, रचनात्मक अभिव्यक्ति और शब्दों से प्रेम करने वाले लोगों के लिए एक ऑनलाइन मंच है।
+      हमारा उद्देश्य शायरी, ग़ज़ल और कविता लिखने वाले रचनाकारों को अपनी प्रतिभा प्रस्तुत करने,
+      अपनी लेखनी को पाठकों तक पहुँचाने और साहित्यिक गतिविधियों में भाग लेने का अवसर देना है।
+    </p>
+    <p>
+      हम मानते हैं कि हर एहसास एक ख़त है और हर रचनाकार की अपनी एक आवाज़ है।
+      ManKeKhat उसी आवाज़ को एक मंच देने का प्रयास है।
+    </p>
+  </section>
 
-  <p>
-    <a href="mailto:mankekhat@gmail.com">
-      mankekhat@gmail.com
-    </a>
-  </p>
+  <section>
+    <h2>What We Do – हम क्या करते हैं?</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>✍️ Poetry & Shayari</h3>
+        <p>शायरी, ग़ज़ल और कविता के रचनाकारों को अपनी मौलिक रचनाएँ साझा करने का मंच देते हैं।</p>
+      </div>
+      <div class="feature">
+        <h3>🏆 Writing Competitions</h3>
+        <p>Shayari, Ghazal और Poetry श्रेणियों में निःशुल्क एवं सशुल्क साहित्यिक प्रतियोगिताएँ आयोजित करते हैं।</p>
+      </div>
+      <div class="feature">
+        <h3>📩 Poetry Submissions</h3>
+        <p>प्रतिभागियों को अपनी रचनाएँ प्रतियोगिताओं के लिए ऑनलाइन जमा करने की सुविधा देते हैं।</p>
+      </div>
+      <div class="feature">
+        <h3>🎖️ Recognition & Certificates</h3>
+        <p>विजेताओं और प्रतिभागियों की उपलब्धियों को पुरस्कारों एवं ई-सर्टिफिकेट के माध्यम से सम्मानित करते हैं, जहाँ लागू हो।</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Our Vision – हमारा उद्देश्य</h2>
+    <p>
+      हमारा सपना है कि भाषा, अनुभव और पृष्ठभूमि की सीमाओं से परे साहित्य प्रेमियों को जोड़ने वाला
+      एक सकारात्मक रचनात्मक समुदाय बने, जहाँ नए और अनुभवी रचनाकार अपनी प्रतिभा को निखार सकें।
+    </p>
+    <p><strong>ManKeKhat – जहाँ एहसास शब्द बनते हैं।</strong></p>
+  </section>
+
+  <section class="contact">
+    <h2>Contact Us – संपर्क करें</h2>
+    <p>प्रतियोगिताओं, रचना सबमिशन, भागीदारी या किसी सामान्य जानकारी के लिए हमसे संपर्क करें।</p>
+    <p><a href="mailto:mankekhat@gmail.com">mankekhat@gmail.com</a></p>
+  </section>
 </main>
 
 <footer>
   © 2027 ManKeKhat – मन के ख़त. All rights reserved.
 </footer>
-
 </body>
 </html>
