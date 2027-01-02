@@ -29,6 +29,11 @@
         }
       }
     }
+
+    const certificateIndex = Number(new URLSearchParams(window.location.search).get("certificate"));
+    if (Number.isInteger(certificateIndex) && certificateIndex >= 0 && certificateIndex < CERTIFICATES.length) {
+      selectCertificate(certificateIndex);
+    }
   </script>
   <style>
     body {
